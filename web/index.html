@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Register your interest in volunteering with a local organization.">
+    <title>GoodTogether — Volunteer Registration</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="GoodTogether home"><span class="brand-mark" aria-hidden="true">g</span> goodtogether</a>
+      <span class="status-pill"><span aria-hidden="true"></span> Community volunteer desk</span>
+    </header>
+
+    <main class="layout">
+      <section class="welcome">
+        <p class="eyebrow">SMALL ACTS. REAL IMPACT.</p>
+        <h1>Your time can make <span>someone’s day.</span></h1>
+        <p>Tell us what you care about and how you would like to help. This local demo keeps registrations on its own computer.</p>
+        <div class="welcome-note"><span aria-hidden="true">✳</span><p><strong>Start where you are.</strong><br>Share your interests, and the team can follow up when an opportunity is available.</p></div>
+      </section>
+
+      <section class="card register-card" aria-labelledby="form-title">
+        <div class="card-head"><div><p class="eyebrow">GET INVOLVED</p><h2 id="form-title">Join the volunteer list</h2></div><span class="card-icon" aria-hidden="true">↗</span></div>
+        <form id="registration-form">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="How should we address you?" required>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <label for="interest">How would you like to help?</label>
+          <textarea id="interest" name="interest" rows="4" maxlength="500" placeholder="Tell us about your interests or availability." required></textarea>
+          <button class="primary-button" type="submit">Register interest <span aria-hidden="true">→</span></button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">Demo privacy note: your name, email, and message are stored in a local SQLite database. Do not enter sensitive information.</p>
+      </section>
+
+      <section class="card admin-card" aria-labelledby="registrations-title">
+        <div class="card-head"><div><p class="eyebrow">LOCAL ADMIN VIEW</p><h2 id="registrations-title">Recent registrations</h2></div><span class="count" id="registration-count">0</span></div>
+        <div id="registrations" class="registrations" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer>GoodTogether demo · Runs on your computer only · <a href="/api/health">Service status</a></footer>
+  </body>
+</html>
